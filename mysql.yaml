@@ -19,6 +19,9 @@ data:
     [mysqld]
     log_bin = mysql-bin
     relay_log = relay-bin
+    # log only the primary key + changed columns instead of full before/after images
+    # (~30x smaller binlog for bulk updates, see replication-test.sh); needs a PK on every table
+    binlog_row_image = MINIMAL
     gtid_mode = ON
     enforce_gtid_consistency = ON
   # runs only once, when the data directory is initialised
